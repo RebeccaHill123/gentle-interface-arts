@@ -50,7 +50,7 @@ export const Route = createFileRoute("/subscribe")({
 
 function SubscribePage() {
   const navigate = useNavigate();
-  const { next, checkout, autostart } = Route.useSearch();
+  const { next, checkout } = Route.useSearch();
   const auth = useAuth();
   const sub = useSubscription();
   const [showCheckout, setShowCheckout] = useState(false);
@@ -91,8 +91,9 @@ function SubscribePage() {
   useEffect(() => {
     if (auth.loading || sub.loading) return;
     if (!auth.user || sub.hasAccess) return;
-    if (autostart && !showCheckout) setShowCheckout(true);
-  }, [auth.loading, auth.user, sub.loading, sub.hasAccess, autostart, showCheckout]);
+    // Every signed-in user without access goes straight to the card form.
+    if (!isReturningFromCheckout && !showCheckout) setShowCheckout(true);
+  }, [auth.loading, auth.user, sub.loading, sub.hasAccess, isReturningFromCheckout, showCheckout]);
 
   // If access is granted (webhook fired after return), forward to the app.
   useEffect(() => {

@@ -220,7 +220,7 @@ function AuthPage() {
       const result = await lovable.auth.signInWithOAuth("google", {
         redirect_uri: next
           ? `${window.location.origin}/auth?next=${encodeURIComponent(next)}`
-          : window.location.origin,
+          : `${window.location.origin}/auth`,
       });
       if (result.error) {
         setError(result.error.message ?? "Could not sign in with Google");
