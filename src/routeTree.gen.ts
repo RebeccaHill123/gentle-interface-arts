@@ -41,6 +41,7 @@ import { Route as TopicsRouteImport } from './routes/topics'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
+import { Route as ApiLessonRouteImport } from './routes/api/lesson'
 import { Route as AuthCallbackRouteImport } from './routes/auth_.callback'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as FocusIndexRouteImport } from './routes/focus.index'
@@ -215,6 +216,11 @@ const ApiCoachRoute = ApiCoachRouteImport.update({
   path: '/api/coach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLessonRoute = ApiLessonRouteImport.update({
+  id: '/api/lesson',
+  path: '/api/lesson',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth_/callback',
   path: '/auth/callback',
@@ -306,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/coach': typeof ApiCoachRoute
+  '/api/lesson': typeof ApiLessonRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/focus/sprint': typeof FocusSprintRoute
@@ -350,6 +357,7 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/coach': typeof ApiCoachRoute
+  '/api/lesson': typeof ApiLessonRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/focus/sprint': typeof FocusSprintRoute
@@ -396,6 +404,7 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/coach': typeof ApiCoachRoute
+  '/api/lesson': typeof ApiLessonRoute
   '/auth_/callback': typeof AuthCallbackRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/focus/sprint': typeof FocusSprintRoute
@@ -443,6 +452,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/api/coach'
+    | '/api/lesson'
     | '/auth/callback'
     | '/checkout/return'
     | '/focus/sprint'
@@ -487,6 +497,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/api/coach'
+    | '/api/lesson'
     | '/auth/callback'
     | '/checkout/return'
     | '/focus/sprint'
@@ -532,6 +543,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/api/coach'
+    | '/api/lesson'
     | '/auth_/callback'
     | '/checkout/return'
     | '/focus/sprint'
@@ -578,6 +590,7 @@ export interface RootRouteChildren {
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiCoachRoute: typeof ApiCoachRoute
+  ApiLessonRoute: typeof ApiLessonRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
@@ -814,6 +827,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCoachRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/lesson': {
+      id: '/api/lesson'
+      path: '/api/lesson'
+      fullPath: '/api/lesson'
+      preLoaderRoute: typeof ApiLessonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth_/callback': {
       id: '/auth_/callback'
       path: '/auth/callback'
@@ -942,6 +962,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiCoachRoute: ApiCoachRoute,
+  ApiLessonRoute: ApiLessonRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,

@@ -48,6 +48,8 @@ export interface TodayPanelProps {
   onAddTaskToday?: () => void;
   onRecoverMissed: () => void;
   onGeneratePlan?: () => void;
+  /** Offer interactive rule & exam-tip lessons on task cards. */
+  lessons?: boolean;
 }
 
 export function TodayPanel(props: TodayPanelProps) {
@@ -141,6 +143,7 @@ export function TodayPanel(props: TodayPanelProps) {
                 onLogElsewhere={props.onLogElsewhere}
                 onReschedule={props.onReschedule}
                 onSkip={props.onSkip}
+                lessons={props.lessons === true}
               />
             </div>
 
@@ -194,6 +197,7 @@ export function TodayPanel(props: TodayPanelProps) {
               onLogElsewhere={props.onLogElsewhere}
               onReschedule={props.onReschedule}
               onSkip={props.onSkip}
+              lessons={props.lessons === true}
             />
           ))}
         </div>

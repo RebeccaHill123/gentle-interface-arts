@@ -1,6 +1,7 @@
 // One planned task, as a card: what it is, how long, where it stands, and a
 // single obvious action. Everything else lives in a discreet menu.
-import { CalendarClock, CheckCircle2, Clock3, MoreHorizontal, NotebookPen, Play, SkipForward } from "lucide-react";
+import { useState } from "react";
+import { GraduationCap, CalendarClock, CheckCircle2, Clock3, MoreHorizontal, NotebookPen, Play, SkipForward } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,6 +12,7 @@ import {
 import { activityLabel, evidenceChip } from "@/lib/plan/task-presentation";
 import { taskState } from "@/lib/plan/today";
 import type { ScheduledTask } from "@/lib/plan/types";
+import { TopicLessonSheet } from "@/components/dashboard/topic-lesson-sheet";
 
 export interface TodayTaskCardProps {
   task: ScheduledTask;
@@ -23,6 +25,8 @@ export interface TodayTaskCardProps {
   onLogElsewhere: (task: ScheduledTask) => void;
   onReschedule: (task: ScheduledTask) => void;
   onSkip: (task: ScheduledTask) => void;
+  /** Show the "Rule & exam tips" lesson button (signed-in dashboard only). */
+  lessons?: boolean;
 }
 
 const STATUS_STYLES: Record<string, string> = {
@@ -43,6 +47,7 @@ export function TodayTaskCard(props: TodayTaskCardProps) {
   const { task, primary } = props;
   const state = taskState(task);
   const done = state === "completed";
+  const [lessonOpen, setLessonOpen] = useState(false);
   const remaining = Math.max(5, task.minutes - Math.round(task.partialMinutes ?? 0));
 
   return (
@@ -88,6 +93,24 @@ export function TodayTaskCard(props: TodayTaskCardProps) {
         <p className="mt-2 text-[11.5px] text-muted-foreground">
           {Math.round(task.partialMinutes ?? 0)} min logged · about {remaining} min left
         </p>
+      )}
+
+      {props.lessons && !done && (
+        <>
+          <button
+            type="button"
+            onClick={() => setLessonOpen(true)}
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background px-3 py-1.5 text-[12px] font-medium text-foreground transition-colors hover:border-pink/40"
+          >
+            <GraduationCap className="h-3.5 w-3.5 text-pink" /> Rule & exam tips · 4 min
+          </button>
+          <TopicLessonSheet
+            task={task}
+            open={lessonOpen}
+            onOpenChange={setLessonOpen}
+            onPractice={() => props.onStart(task)}
+          />
+        </>
       )}
 
       <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">

@@ -708,6 +708,7 @@ function DashboardPage() {
           onAddTaskToday={upcoming.length > 0 ? handlePullForward : undefined}
           onRecoverMissed={handleRecoverMissed}
           onGeneratePlan={() => navigate({ to: "/onboarding" })}
+          lessons
         />
 
         {schedule && <WeeklyReview schedule={schedule} today={today} />}
